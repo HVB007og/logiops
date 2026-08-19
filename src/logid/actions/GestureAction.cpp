@@ -155,22 +155,20 @@ void GestureAction::move(int16_t x, int16_t y) {
 
     if (abs(x) > 0) {
         if (_x < 0 && new_x >= 0) { // Left -> Origin/Right
-            auto left = _gestures.find(Left);
-            if (left != _gestures.end() && left->second)
-                left->second->move((int16_t) _x);
-            if (new_x) { // Ignore to origin
+            if (new_x) {
                 auto right = _gestures.find(Right);
-                if (right != _gestures.end() && right->second)
+                if (right != _gestures.end() && right->second) {
+                    right->second->move(0);
                     right->second->move((int16_t) new_x);
+                }
             }
         } else if (_x > 0 && new_x <= 0) { // Right -> Origin/Left
-            auto right = _gestures.find(Right);
-            if (right != _gestures.end() && right->second)
-                right->second->move((int16_t) -_x);
-            if (new_x) { // Ignore to origin
+            if (new_x) {
                 auto left = _gestures.find(Left);
-                if (left != _gestures.end() && left->second)
+                if (left != _gestures.end() && left->second) {
+                    left->second->move(0);
                     left->second->move((int16_t) -new_x);
+                }
             }
         } else if (new_x < 0) { // Origin/Left to Left
             auto left = _gestures.find(Left);
@@ -184,23 +182,21 @@ void GestureAction::move(int16_t x, int16_t y) {
     }
 
     if (abs(y) > 0) {
-        if (_y > 0 && new_y <= 0) { // Up -> Origin/Down
-            auto up = _gestures.find(Up);
-            if (up != _gestures.end() && up->second)
-                up->second->move((int16_t) _y);
-            if (new_y) { // Ignore to origin
-                auto down = _gestures.find(Down);
-                if (down != _gestures.end() && down->second)
-                    down->second->move((int16_t) new_y);
-            }
-        } else if (_y < 0 && new_y >= 0) { // Down -> Origin/Up
-            auto down = _gestures.find(Down);
-            if (down != _gestures.end() && down->second)
-                down->second->move((int16_t) -_y);
-            if (new_y) { // Ignore to origin
+        if (_y > 0 && new_y <= 0) { // Down -> Origin/Up
+            if (new_y) {
                 auto up = _gestures.find(Up);
-                if (up != _gestures.end() && up->second)
+                if (up != _gestures.end() && up->second) {
+                    up->second->move(0);
                     up->second->move((int16_t) -new_y);
+                }
+            }
+        } else if (_y < 0 && new_y >= 0) { // Up -> Origin/Down
+            if (new_y) {
+                auto down = _gestures.find(Down);
+                if (down != _gestures.end() && down->second) {
+                    down->second->move(0);
+                    down->second->move((int16_t) new_y);
+                }
             }
         } else if (new_y < 0) { // Origin/Up to Up
             auto up = _gestures.find(Up);

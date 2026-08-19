@@ -64,6 +64,17 @@ void IntervalGesture::move(int16_t axis) {
     if (!_config.interval.has_value())
         return;
 
+    if (axis < 0) {
+        _axis = 0;
+        _interval_pass_count = 0;
+        return;
+    }
+
+    if (axis == 0) {
+        _interval_pass_count = -1;
+        return;
+    }
+
     const auto threshold =
             _config.threshold.value_or(defaults::gesture_threshold);
     _axis += axis;
